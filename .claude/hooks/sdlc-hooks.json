@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "./.claude/hooks/scripts/session-start.sh",
+        "powershell": "./.claude/hooks/scripts/session-start.ps1",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "./.claude/hooks/scripts/pre-tool-guard.sh",
+        "powershell": "./.claude/hooks/scripts/pre-tool-guard.ps1",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "./.claude/hooks/scripts/post-tool-docsync.sh",
+        "powershell": "./.claude/hooks/scripts/post-tool-docsync.ps1",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "sessionEnd": [
+      {
+        "type": "command",
+        "bash": "./.claude/hooks/scripts/session-end.sh",
+        "powershell": "./.claude/hooks/scripts/session-end.ps1",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

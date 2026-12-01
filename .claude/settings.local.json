@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(file src/*.js)",
+      "Bash(npm test *)",
+      "Bash(time node tests/browser/browser-smoke.js)"
+    ]
+  }
+}
